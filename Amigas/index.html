@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>¿Quién eres? — Amor y Amistad</title>
+<style>
+  :root{
+    --bg1: #f7d7ff;
+    --bg2: #ffd7e0;
+    --accent: #9b4dca;
+    --card: #ffffff;
+    --muted: #6b6b6b;
+  }
+  * {box-sizing: border-box}
+  body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: linear-gradient(135deg, var(--bg1), var(--bg2));
+    color:#222;
+    padding:24px;
+  }
+
+  .container {
+    width:100%;
+    max-width:960px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.45));
+    border-radius:18px;
+    box-shadow: 0 12px 40px rgba(30,20,60,0.12);
+    padding:26px;
+    backdrop-filter: blur(6px);
+  }
+
+  header {
+    text-align:center;
+    margin-bottom:18px;
+  }
+  header h1{
+    margin:0;
+    font-size:28px;
+    color:var(--accent);
+  }
+  header p{
+    margin:8px 0 0;
+    color:var(--muted);
+  }
+
+  .grid {
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:18px;
+    margin-top:18px;
+  }
+
+  .card {
+    background: var(--card);
+    border-radius:14px;
+    padding:14px;
+    text-align:center;
+    box-shadow: 0 6px 18px rgba(40,20,80,0.06);
+    transition: transform 220ms cubic-bezier(.2,.9,.3,1), box-shadow 220ms;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 30px rgba(40,20,80,0.12);
+  }
+
+  .photo-wrap {
+    height:140px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:8px;
+  }
+
+  .photo-wrap img {
+    width:120px;
+    height:120px;
+    object-fit:cover;
+    border-radius:50%;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+    border:6px solid rgba(255,255,255,0.85);
+  }
+
+  .name {
+    margin-top:6px;
+    font-weight:600;
+    font-size:16px;
+    color:#333;
+  }
+
+  .btn {
+    margin-top:12px;
+    background:var(--accent);
+    color:white;
+    border:none;
+    padding:10px 14px;
+    border-radius:999px;
+    cursor:pointer;
+    font-weight:600;
+    box-shadow: 0 6px 14px rgba(155,77,202,0.18);
+    transition: transform 160ms, box-shadow 160ms, background 160ms;
+  }
+  .btn:hover { transform: translateY(-3px); }
+  .btn:active { transform: translateY(0); }
+
+  @media (max-width:800px){
+    .grid { grid-template-columns: 1fr; }
+    .photo-wrap{ height:120px }
+  }
+</style>
+</head>
+<body>
+  <div class="container" role="main">
+    <header>
+      <h1>¿Quién eres?</h1>
+      <p>Haz clic en tu botón 💖</p>
+    </header>
+
+    <div class="grid" aria-live="polite">
+      <!-- TARJETA YURANI -->
+      <div class="card">
+        <div class="photo-wrap">
+          <img src="yurani.jpg" alt="Foto de Yurani">
+        </div>
+        <div class="name">Yurani</div>
+        <button class="btn" onclick="goToPage('yurani.html')">Soy Yurani</button>
+      </div>
+
+      <!-- TARJETA ANDREA -->
+      <div class="card">
+        <div class="photo-wrap">
+          <img src="andrea.jpg" alt="Foto de Andrea">
+        </div>
+        <div class="name">Andrea</div>
+        <button class="btn" onclick="goToPage('andrea.html')">Soy Andrea</button>
+      </div>
+
+      <!-- TARJETA YESSICA -->
+      <div class="card">
+        <div class="photo-wrap">
+          <img src="yessica.jpg" alt="Foto de Yessica">
+        </div>
+        <div class="name">Yessica</div>
+        <button class="btn" onclick="goToPage('yessica.html')">Soy Yessica</button>
+      </div>
+    </div>
+  </div>
+
+<!-- Confetti library -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<script>
+  function goToPage(page){
+    // Confetti antes de redirigir
+    confetti({
+      particleCount: 120,
+      spread: 90,
+      origin: { y: 0.6 }
+    });
+
+    setTimeout(() => {
+      window.location.href = page;
+    }, 800); // espera 0.8s antes de ir a la página
+  }
+</script>
+</body>
+</html>
